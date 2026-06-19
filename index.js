@@ -22,7 +22,8 @@ const corsOptions = {
     if (ALLOWED_ORIGINS.includes('*') || ALLOWED_ORIGINS.includes(origin)) {
       return cb(null, true);
     }
-    return cb(new Error(`Origin ${origin} not allowed by CORS`));
+    console.warn(`[cors] rejected origin: ${origin}`);
+    return cb(null, false);
   },
 };
 
